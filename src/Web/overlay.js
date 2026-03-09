@@ -892,6 +892,40 @@ async function spvLoadLiveKitSdkOnce() {
     lkRoom.remoteParticipants?.forEach?.((p) => applyRemoteAudioVolume(p.sid));
   }
 
+
+  async function ensureMicrophonePermission() {
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("getUserMedia non supporté sur cet appareil.");
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      try {
+        stream.getTracks().forEach(t => t.stop());
+      } catch {}
+
+      return true;
+    } catch (e) {
+      const name = String(e?.name || "");
+      const msg = String(e?.message || e || "");
+
+      if (name === "NotAllowedError" || /denied|permission/i.test(msg)) {
+        throw new Error("Permission micro refusée. Vérifie les autorisations du navigateur/site.");
+      }
+
+      if (name === "NotFoundError" || /not found|no device/i.test(msg)) {
+        throw new Error("Aucun micro détecté sur l’appareil.");
+      }
+
+      if (name === "NotReadableError" || /device in use|could not start/i.test(msg)) {
+        throw new Error("Micro occupé ou inaccessible.");
+      }
+
+      throw new Error("Accès micro impossible : " + msg);
+    }
+  }
+
   // ---------------------------
   // LiveKit connect/disconnect
   // ---------------------------
@@ -1335,6 +1369,8 @@ async function spvLoadLiveKitSdkOnce() {
     unlockAudio();
     $join.disabled = true;
     try {
+      setStatus("Demande d’accès au micro…");
+      await ensureMicrophonePermission();
       await connectLiveKit();
     } catch (e) {
       err("Join failed:", e);
