@@ -14,8 +14,9 @@ Plugin expérimental pour ajouter un **chat vocal synchronisé à SyncPlay** dan
 ### Mise à jour du 10/03/2026:
 Une amélioration a été ajoutée pour mieux prendre en charge **Chrome sur Android**.
 Le flux de connexion au vocal demande maintenant explicitement l’autorisation d’accès au microphone avant la connexion audio, ce qui permet de corriger les cas où Android ne déclenchait pas correctement la demande de permission micro. 
-	> Remarque : cette amélioration concerne **Chrome Android (navigateur web)**. 
-	> L’application Jellyfin Android peut encore présenter des limitations concernant l’accès au microphone via l’overlay.
+> Remarque : cette amélioration concerne **Chrome Android (et autre navigateur web android)**. 
+
+> L’application Jellyfin Android peut encore présenter des limitations concernant l’accès au microphone via l’overlay.
 ---
 
 
