@@ -1,0 +1,433 @@
+/* ===== SyncPlay Vocal Overlay (final look) ===== */
+:root{
+  --bg: rgba(16,16,18,.86);
+  --bg2: rgba(24,24,28,.92);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.65);
+  --line: rgba(255,255,255,.10);
+  --shadow: 0 16px 50px rgba(0,0,0,.55);
+  --radius: 18px;
+}
+
+#spv-wrap{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 310px;
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  z-index: 999999;
+}
+
+#spv-card{
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transform: translateY(0);
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+#spv-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  padding: 12px 12px 10px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+}
+
+#spv-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+#spv-dot{
+  width: 26px; height: 26px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.10);
+  display:grid; place-items:center;
+  box-shadow: 0 10px 18px rgba(0,0,0,.35);
+}
+#spv-titleText{
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#spv-sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+#spv-actionsTop{
+  display:flex;
+  gap:6px;
+}
+.spv-iconbtn{
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor:pointer;
+  transition: transform .12s ease, background .12s ease;
+}
+.spv-iconbtn:hover{ background: rgba(255,255,255,.10); transform: translateY(-1px); }
+
+#spv-body{ padding: 10px 12px 12px 12px; }
+
+#spv-join{
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 650;
+  cursor:pointer;
+  transition: background .12s ease, transform .12s ease;
+}
+#spv-join:hover{ background: rgba(255,255,255,.12); transform: translateY(-1px); }
+
+#spv-users{ margin-top: 10px; display:flex; flex-direction:column; gap: 6px; }
+
+/* User row */
+.spv-user{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  padding: 8px 8px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background .12s ease, border-color .12s ease;
+}
+.spv-user:hover{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.08);
+}
+
+.spv-left{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  min-width:0;
+}
+
+/* Avatar + speaking halo */
+.spv-avatarWrap{
+  position: relative;
+  width: 30px; height: 30px;
+  flex: 0 0 auto;
+}
+.spv-avatar{
+  width: 30px; height: 30px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.12);
+  display:grid; place-items:center;
+  font-size: 12px;
+  font-weight: 750;
+  color: rgba(255,255,255,.9);
+  overflow:hidden;
+}
+.spv-avatar img{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Green halo when speaking */
+.spv-speaking .spv-avatar{
+  box-shadow: 0 0 0 3px rgba(34,197,94,.55), 0 0 18px rgba(34,197,94,.35);
+  border-color: rgba(34,197,94,.55);
+}
+
+.spv-name{
+  min-width:0;
+  display:inline-flex;
+  align-items:center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spv-badges{
+  display:inline-flex;
+  align-items:center;
+  gap: 2px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  line-height: 1;
+  margin-left: 2px;
+  white-space: nowrap;
+  vertical-align: middle;
+  transform: translateY(-.5px);
+}
+
+/* Right side controls */
+.spv-right{
+  display:flex;
+  align-items:center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.spv-act{
+  width: 30px; height: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor:pointer;
+}
+.spv-act:hover{ background: rgba(255,255,255,.10); }
+
+.spv-actPrimary{
+  background: rgba(34,197,94,.14);
+  border-color: rgba(34,197,94,.28);
+}
+
+.spv-actDanger{
+  background: rgba(239,68,68,.12);
+  border-color: rgba(239,68,68,.22);
+}
+
+/* Volume slider hidden by default */
+.spv-vol{
+  width: 92px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+.spv-user:hover .spv-vol,
+.spv-user:focus-within .spv-vol{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Dots menu */
+.spv-menuWrap{ position: relative; display:inline-flex; }
+.spv-menu{
+  position:absolute;
+  right:0;
+  top: 34px;
+  min-width: 175px;
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.55);
+  padding: 6px;
+  z-index: 1000001;
+}
+.spv-menuItem{
+  width: 100%;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  cursor:pointer;
+  font-size: 13px;
+}
+.spv-menuItem:hover{
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.10);
+}
+.spv-menuItemDanger{
+  background: rgba(239,68,68,.10);
+  border-color: rgba(239,68,68,.18);
+}
+.spv-menuItemDanger:hover{
+  background: rgba(239,68,68,.14);
+  border-color: rgba(239,68,68,.26);
+}
+
+.spv-dots{ font-size: 18px; line-height: 0; padding-bottom: 2px; }
+
+/* Small text */
+.spv-muted{ color: var(--muted); font-size: 12px; margin-top: 6px; }
+/* ===== Idle mode: keep only avatar + name visible ===== */
+#spv-wrap.spv-idle #spv-head{
+  background: transparent;
+}
+
+#spv-wrap.spv-idle #spv-actionsTop,
+#spv-wrap.spv-idle #spv-join,
+#spv-wrap.spv-idle .spv-muted,
+#spv-wrap.spv-idle .spv-right{
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-2px);
+  transition: opacity .12s ease, transform .12s ease;
+}
+
+/* Keep users list compact and readable */
+#spv-wrap.spv-idle .spv-user{
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Keep ONLY left side (avatar + name) visible */
+#spv-wrap.spv-idle .spv-left{
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Optional: slightly reduce card opacity in idle, but keep readable */
+#spv-wrap.spv-idle #spv-card{
+  opacity: .70;
+}
+/* ===== Idle retracted mode ===== */
+
+/* Click-through in idle so it never blocks playback controls behind */
+#spv-wrap.spv-idle{
+  pointer-events: none;
+}
+#spv-wrap.spv-idle #spv-card,
+#spv-wrap.spv-idle #spv-users,
+#spv-wrap.spv-idle .spv-user,
+#spv-wrap.spv-idle .spv-left{
+  pointer-events: none;
+}
+
+/* Retract card: smaller padding, less header/bottom */
+#spv-wrap.spv-idle #spv-head{
+  padding: 10px 12px 8px 12px;
+}
+#spv-wrap.spv-idle #spv-body{
+  padding: 8px 10px 10px 10px;
+}
+
+/* Hide all controls (already done), keep left visible */
+#spv-wrap.spv-idle #spv-actionsTop,
+#spv-wrap.spv-idle #spv-join,
+#spv-wrap.spv-idle .spv-muted,
+#spv-wrap.spv-idle .spv-right{
+  display: none !important;
+}
+
+/* Show only first N users in idle (change 4 -> 5 if you want) */
+#spv-wrap.spv-idle #spv-users .spv-user:nth-child(n+5){
+  display: none !important;
+}
+
+/* Reduce row padding in idle for compact height */
+#spv-wrap.spv-idle .spv-user{
+  padding: 6px 6px !important;
+}
+
+/* Optional: slightly lower opacity but keep readable */
+#spv-wrap.spv-idle #spv-card{
+  opacity: .72;
+}
+/* ===== Stronger transparency in idle ===== */
+
+#spv-wrap.spv-idle #spv-card{
+  opacity: .35 !important;
+  background: rgba(16,16,18,.35) !important;
+  backdrop-filter: blur(4px) !important;
+  box-shadow: none !important;
+  border-color: rgba(255,255,255,.05) !important;
+}
+
+/* Make text slightly softer */
+#spv-wrap.spv-idle .spv-name{
+  opacity: .85;
+}
+
+#spv-wrap.spv-idle #spv-titleText,
+#spv-wrap.spv-idle #spv-sub{
+  opacity: .6;
+}
+/* ===== ULTRA DISCREET MODE ===== */
+
+#spv-wrap.spv-idle #spv-card{
+  background: rgba(0,0,0,0.15) !important;
+  backdrop-filter: blur(2px) !important;
+  box-shadow: none !important;
+  border: none !important;
+  opacity: .22 !important;
+  transition: all .25s ease;
+}
+
+/* Reduce overall size */
+#spv-wrap.spv-idle #spv-head{
+  padding: 6px 8px !important;
+}
+#spv-wrap.spv-idle #spv-body{
+  padding: 4px 6px 6px 6px !important;
+}
+
+/* Hide title and subtitle */
+#spv-wrap.spv-idle #spv-titleText,
+#spv-wrap.spv-idle #spv-sub{
+  display: none !important;
+}
+
+/* User rows ultra compact */
+#spv-wrap.spv-idle .spv-user{
+  padding: 4px 4px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Smaller names */
+#spv-wrap.spv-idle .spv-name{
+  font-size: 12px !important;
+  opacity: .75 !important;
+}
+
+/* Keep avatar strong and visible */
+#spv-wrap.spv-idle .spv-avatar{
+  transform: scale(.9);
+}
+
+/* Limit visible users to 4 */
+#spv-wrap.spv-idle #spv-users .spv-user:nth-child(n+5){
+  display: none !important;
+}
+
+/* Remove controls entirely */
+#spv-wrap.spv-idle #spv-actionsTop,
+#spv-wrap.spv-idle #spv-join,
+#spv-wrap.spv-idle .spv-muted,
+#spv-wrap.spv-idle .spv-right{
+  display: none !important;
+}
+
+/* Click-through */
+#spv-wrap.spv-idle{
+  pointer-events: none;
+}
+/* ===== Idle: make overlay narrower ===== */
+#spv-wrap{
+  width: 310px; /* normal */
+  transition: width .25s ease;
+}
+
+#spv-wrap.spv-idle{
+  width: 210px; /* idle (moins large) */
+}
+
+/* Optional: keep names from wrapping in idle */
+#spv-wrap.spv-idle .spv-name{
+  max-width: 140px;
+}

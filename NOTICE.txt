@@ -1,0 +1,26 @@
+Jellyfin SyncPlay Vocal
+Auteur : Clever_Fox
+
+Projet publié en source visible pour usage personnel uniquement.
+
+Autorisations :
+- consulter le code ;
+- télécharger l’archive ;
+- utiliser le projet sur un serveur personnel ;
+- remplacer uniquement les placeholders de configuration prévus.
+
+Placeholders prévus :
+- PLACEYOUR_DOMAIN_HERE
+- PLACEYOUR_JELLYFIN_URL_HERE
+- PLACEYOUR_LIVEKIT_URL_HERE
+- PLACEYOUR_API_KEY_HERE
+- PLACEYOUR_API_SECRET_HERE
+
+Interdictions :
+- modifier le code hors placeholders ;
+- corriger ou améliorer le projet puis le republier ;
+- redistribuer une version modifiée ;
+- monétiser le projet ;
+- proposer le projet comme service.
+
+Voir LICENSE.txt pour les conditions complètes.

@@ -1,0 +1,49 @@
+Licence d’utilisation source-visible – Jellyfin SyncPlay Vocal
+Copyright (c) 2026 Clever_Fox
+Tous droits réservés.
+
+1. Objet
+Cette licence s’applique à l’ensemble du code source, des fichiers, scripts, ressources, documents et éléments associés du projet « Jellyfin SyncPlay Vocal » (ci-après « le Logiciel »).
+
+2. Ce qui est autorisé
+Sous réserve du respect intégral de cette licence, toute personne peut :
+
+a) consulter le code source du Logiciel ;
+b) télécharger une copie du Logiciel ;
+c) utiliser le Logiciel uniquement à titre personnel et privé ;
+d) installer et exécuter le Logiciel uniquement sur son propre serveur personnel ou environnement privé ;
+e) modifier uniquement les valeurs de configuration explicitement prévues à cet effet dans le code ou la documentation, notamment les champs, variables, constantes ou emplacements signalés comme placeholders, dans le seul but de connecter le Logiciel à son propre environnement.
+
+3. Placeholders autorisés
+Les placeholders de configuration autorisés dans cette archive sont notamment :
+- PLACEYOUR_DOMAIN_HERE
+- PLACEYOUR_JELLYFIN_URL_HERE
+- PLACEYOUR_LIVEKIT_URL_HERE
+- PLACEYOUR_API_KEY_HERE
+- PLACEYOUR_API_SECRET_HERE
+
+4. Ce qui est interdit
+Sauf autorisation écrite préalable de l’auteur, il est strictement interdit de :
+
+a) modifier le code source en dehors des seuls placeholders/configurations explicitement prévus à cet effet ;
+b) améliorer, adapter, transformer, corriger, étendre, refactoriser, ou créer une œuvre dérivée du Logiciel ;
+c) publier, republier, redistribuer, partager, revendre, sublicencier ou diffuser tout ou partie du Logiciel ;
+d) publier ou redistribuer une version modifiée, même gratuitement ;
+e) créer un fork public ou privé destiné à être partagé avec des tiers ;
+f) utiliser le Logiciel, en tout ou partie, à des fins commerciales ;
+g) monétiser le Logiciel, directement ou indirectement ;
+h) proposer le Logiciel comme service, produit, hébergement, prestation, abonnement, offre managée ou solution clé en main ;
+i) retirer, masquer ou modifier les mentions d’auteur, de copyright, de paternité ou d’origine du projet ;
+j) réutiliser tout ou partie substantielle du code dans un autre projet public ou commercial.
+
+5. Résiliation
+Tout non-respect de cette licence met automatiquement fin aux autorisations accordées.
+
+6. Absence de garantie
+Le Logiciel est fourni « en l’état », sans garantie d’aucune sorte.
+
+7. Limitation de responsabilité
+L’auteur ne pourra en aucun cas être tenu responsable de tout dommage résultant de l’utilisation ou de l’impossibilité d’utiliser le Logiciel.
+
+Auteur : Clever_Fox
+Projet : Jellyfin SyncPlay Vocal

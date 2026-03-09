@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SyncPlay Vocal — Overlay</title>
+  <link rel="stylesheet" href="/SyncPlayVocal/web/overlay.css?v=4">
+</head>
+<body>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const room = (params.get("room") || "test").trim() || "test";
+
+      function getJellyfinToken() {
+        try {
+          const raw = localStorage.getItem("jellyfin_credentials");
+          if (!raw) return "";
+          const obj = JSON.parse(raw);
+          const servers = Array.isArray(obj?.Servers) ? obj.Servers : [];
+          if (!servers.length) return "";
+          servers.sort((a,b) => (b?.DateLastAccessed || 0) - (a?.DateLastAccessed || 0));
+          const t = servers[0]?.AccessToken;
+          return (t && String(t).trim()) ? String(t).trim() : "";
+        } catch {
+          return "";
+        }
+      }
+
+      window.__SPV__ = {
+        roomId: room,
+        jfBase: "",
+        jfToken: getJellyfinToken()
+      };
+    })();
+  </script>
+
+  <!-- LiveKit SDK en local (compatible CSP 'self') -->
+  <script src="/SyncPlayVocal/web/livekit-client.umd.js?v=2172"></script>
+
+  <script src="/SyncPlayVocal/web/overlay.js?v=4"></script>
+</body>
+</html>
